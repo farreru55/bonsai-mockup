@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jury Dashboard - Bonsai Contest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .rating-input:checked + label {
+            background-color: #059669;
+            color: white;
+            border-color: #059669;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 min-h-screen">
+    <!-- Evaluation Modal -->
+    <div id="voteModal" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-lg w-full shadow-2xl transform transition-all scale-100">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h3 class="text-2xl font-bold text-stone-900" id="modalSpecies">Bonsai Evaluation</h3>
+                    <p class="text-stone-500 text-sm">Submit your professional score</p>
+                </div>
+                <button onclick="closeVote()" class="text-stone-400 hover:text-stone-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form id="voteForm" class="space-y-6">
+                <!-- Health & Vitality -->
+                <div>
+                    <label class="block text-sm font-bold text-stone-700 mb-3 uppercase tracking-wider">Health & Vitality (1-10)</label>
+                    <div class="flex justify-between gap-2">
+                        <!-- Radio buttons for 1-10 -->
+                        <div class="flex-1"><input type="radio" name="health" id="h1" value="1" class="hidden rating-input" required><label for="h1" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">1</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h2" value="2" class="hidden rating-input"><label for="h2" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">2</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h3" value="3" class="hidden rating-input"><label for="h3" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">3</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h4" value="4" class="hidden rating-input"><label for="h4" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">4</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h5" value="5" class="hidden rating-input"><label for="h5" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">5</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h6" value="6" class="hidden rating-input"><label for="h6" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">6</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h7" value="7" class="hidden rating-input"><label for="h7" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">7</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h8" value="8" class="hidden rating-input"><label for="h8" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">8</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h9" value="9" class="hidden rating-input"><label for="h9" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">9</label></div>
+                        <div class="flex-1"><input type="radio" name="health" id="h10" value="10" class="hidden rating-input"><label for="h10" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">10</label></div>
+                    </div>
+                </div>
+
+                <!-- Artistic Merit -->
+                <div>
+                    <label class="block text-sm font-bold text-stone-700 mb-3 uppercase tracking-wider">Artistic Merit & Style (1-10)</label>
+                    <div class="flex justify-between gap-2">
+                        <div class="flex-1"><input type="radio" name="art" id="a1" value="1" class="hidden rating-input" required><label for="a1" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">1</label></div>
+                        <div class="flex-1"><input type="radio" name="art" id="a5" value="5" class="hidden rating-input"><label for="a5" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">5</label></div>
+                        <div class="flex-1"><input type="radio" name="art" id="a10" value="10" class="hidden rating-input"><label for="a10" class="flex items-center justify-center h-10 border border-stone-200 rounded-lg cursor-pointer hover:bg-emerald-50 text-xs font-bold">10</label></div>
+                    </div>
+                    <p class="text-[10px] text-stone-400 mt-2">Evaluation of structure, movement, and taper.</p>
+                </div>
+
+                <!-- Comments -->
+                <div>
+                    <label class="block text-sm font-bold text-stone-700 mb-2 uppercase tracking-wider">Judge's Notes</label>
+                    <textarea class="w-full border border-stone-200 rounded-xl p-4 text-sm outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" rows="3" placeholder="Optional comments on presentation, pot choice, etc."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-700 text-white font-bold py-4 rounded-xl hover:bg-emerald-800 shadow-lg shadow-emerald-900/10 transition-all">
+                    Submit Score
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="hidden fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center transform transition-all scale-100">
+            <h3 class="text-xl font-bold text-stone-900 mb-2">Bonsai ID Card</h3>
+            <p class="text-stone-500 text-sm mb-6">Scan this code at the contest venue</p>
+            
+            <div id="qrcode" class="flex justify-center mb-6 bg-white p-4 rounded-2xl border border-stone-100 shadow-inner"></div>
+            
+            <div id="qrDetails" class="text-left space-y-2 mb-6 bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                <p class="text-xs font-bold text-emerald-800 uppercase tracking-widest">Digital Entry Record</p>
+                <p id="qrSpecies" class="text-sm font-bold text-stone-800"></p>
+                <p id="qrOwner" class="text-xs text-stone-600"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="downloadQR()" class="flex items-center justify-center space-x-2 bg-stone-100 text-stone-700 font-bold py-3 rounded-xl hover:bg-stone-200 transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Download</span>
+                </button>
+                <button onclick="closeQR()" class="bg-emerald-700 text-white font-bold py-3 rounded-xl hover:bg-emerald-800 transition-colors text-sm">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-black text-amber-600 uppercase tracking-tighter">Bonsai<span class="text-stone-900">Jury</span></span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="hidden md:flex items-center space-x-2 bg-amber-50 px-3 py-1 rounded-full border border-amber-100">
+                        <span class="h-2 w-2 bg-amber-500 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-black text-amber-700 uppercase">Live Evaluation Mode</span>
+                    </div>
+                    <a href="index.html" class="text-stone-400 hover:text-stone-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <!-- Header Section -->
+        <div class="mb-10">
+            <h2 class="text-3xl font-extrabold text-stone-900 tracking-tight">Entries Pending Evaluation</h2>
+            <p class="text-stone-500 mt-1">Review the following submissions and provide your scores based on contest criteria.</p>
+        </div>
+
+        <!-- Jury Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <p class="text-xs font-bold text-stone-400 uppercase tracking-widest">Assigned</p>
+                <p class="text-3xl font-black text-stone-900 mt-1">24</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <p class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Completed</p>
+                <p class="text-3xl font-black text-stone-900 mt-1">18</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <p class="text-xs font-bold text-amber-600 uppercase tracking-widest">Remaining</p>
+                <p class="text-3xl font-black text-stone-900 mt-1">6</p>
+            </div>
+            <div class="bg-emerald-900 p-6 rounded-2xl border border-emerald-800 shadow-sm">
+                <p class="text-xs font-bold text-emerald-300 uppercase tracking-widest">Jury Weight</p>
+                <p class="text-3xl font-black text-white mt-1">1.5x</p>
+            </div>
+        </div>
+
+        <!-- Jury Evaluation Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Entry 1 -->
+            <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="1.jpg" alt="Bonsai" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-black/50 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">#BC24-001</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-bold text-stone-900 mb-1">Juniperus Chinensis</h3>
+                    <p class="text-stone-500 text-sm mb-6 uppercase tracking-tighter font-semibold">Category: Shohin</p>
+                    
+                    <div class="flex flex-col space-y-3">
+                        <button onclick="openVote('Juniperus Chinensis')" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-2xl hover:bg-emerald-700 transition-colors flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.54 1.11L12 14.885l-3.977 2.888c-.784.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                            <span>Evaluate Entry</span>
+                        </button>
+                        <button onclick="showQR('Juniperus Chinensis', 'Ahmad Fauzi', 'Shohin')" class="flex items-center justify-center space-x-2 text-emerald-700 font-semibold text-sm hover:text-emerald-800 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                            <span>View Details</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entry 2 -->
+            <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="1.jpg" alt="Bonsai" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-black/50 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">#BC24-042</span>
+                    </div>
+                    <!-- Already Voted Badge Overlay (Simulation) -->
+                    <div class="absolute inset-0 bg-emerald-900/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                        <p class="text-white font-black uppercase tracking-widest text-lg">Previously Judged</p>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-bold text-stone-900 mb-1">Pinus Thunbergii</h3>
+                    <p class="text-stone-500 text-sm mb-6 uppercase tracking-tighter font-semibold">Category: Chuhin</p>
+                    
+                    <div class="flex flex-col space-y-3">
+                        <button onclick="openVote('Pinus Thunbergii')" class="w-full bg-stone-100 text-stone-400 font-bold py-4 rounded-2xl hover:bg-stone-200 hover:text-stone-600 transition-colors flex items-center justify-center space-x-2">
+                            <span>Edit Score</span>
+                        </button>
+                        <button onclick="showQR('Pinus Thunbergii', 'Rina Wijaya', 'Chuhin')" class="flex items-center justify-center space-x-2 text-emerald-700 font-semibold text-sm hover:text-emerald-800 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                            <span>View Details</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entry 3 -->
+            <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="1.jpg" alt="Bonsai" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-black/50 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">#BC24-088</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-bold text-stone-900 mb-1">Acer Palmatum</h3>
+                    <p class="text-stone-500 text-sm mb-6 uppercase tracking-tighter font-semibold">Category: Mame</p>
+                    
+                    <div class="flex flex-col space-y-3">
+                        <button onclick="openVote('Acer Palmatum')" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-2xl hover:bg-emerald-700 transition-colors flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.54 1.11L12 14.885l-3.977 2.888c-.784.57-1.838-.197-1.539-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                            <span>Evaluate Entry</span>
+                        </button>
+                        <button onclick="showQR('Acer Palmatum', 'Budi Santoso', 'Mame')" class="flex items-center justify-center space-x-2 text-emerald-700 font-semibold text-sm hover:text-emerald-800 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                            <span>View Details</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let qrcode;
+
+        function openVote(species) {
+            document.getElementById('modalSpecies').innerText = 'Evaluate: ' + species;
+            document.getElementById('voteModal').classList.remove('hidden');
+        }
+
+        function closeVote() {
+            document.getElementById('voteModal').classList.add('hidden');
+            document.getElementById('voteForm').reset();
+        }
+
+        function showQR(species, owner, size) {
+            const modal = document.getElementById('qrModal');
+            const qrContainer = document.getElementById('qrcode');
+            
+            qrContainer.innerHTML = '';
+            document.getElementById('qrSpecies').innerText = species;
+            document.getElementById('qrOwner').innerText = 'Owned by: ' + owner + ' | Category: ' + size;
+            
+            // Generate a random ID for simulation
+            const randomId = Math.floor(1000 + Math.random() * 9000);
+            
+            const currentUrl = window.location.href;
+            const urlPath = currentUrl.substring(0, currentUrl.lastIndexOf('/'));
+            const detailUrl = `${urlPath}/bonsai-details.html?id=BC24-${randomId}&species=${encodeURIComponent(species)}&owner=${encodeURIComponent(owner)}&size=${encodeURIComponent(size)}`;
+            
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                qrcode = new QRCode(qrContainer, {
+                    text: detailUrl,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }, 100);
+        }
+
+        function downloadQR() {
+            const img = document.querySelector('#qrcode img');
+            if (img) {
+                const link = document.createElement('a');
+                link.download = 'bonsai-entry-qr.png';
+                link.href = img.src;
+                link.click();
+            } else {
+                alert('Preparing image... Please try again.');
+            }
+        }
+
+        function closeQR() {
+            document.getElementById('qrModal').classList.add('hidden');
+        }
+
+        document.getElementById('voteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Evaluation submitted successfully! Your score has been recorded.');
+            closeVote();
+        });
+
+        // Close modal on click outside
+        document.getElementById('voteModal').addEventListener('click', function(e) {
+            if (e.target === this) closeVote();
+        });
+    </script>
+</body>
+</html>

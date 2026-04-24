@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonsai Official Record</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 min-h-screen flex flex-col items-center p-6">
+    <!-- Header -->
+    <div class="w-full max-w-md text-center mb-8 pt-8">
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-widest mb-4">
+            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.9L9.03 1.747a1.5 1.5 0 011.94 0l6.863 3.153a.75.75 0 010 1.37l-6.863 3.153a1.5 1.5 0 01-1.94 0L2.166 6.27a.75.75 0 010-1.37zM10.75 11.25a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5z" clip-rule="evenodd" /></svg>
+            Verified Official Record
+        </div>
+        <h1 class="text-3xl font-extrabold text-stone-900 leading-tight">Bonsai Contest 2024</h1>
+        <p class="text-stone-500 text-sm mt-1">Official Digital Identity Card</p>
+    </div>
+
+    <!-- Bonsai Visual Card -->
+    <div class="w-full max-w-md bg-white rounded-[2.5rem] shadow-2xl border border-stone-200 overflow-hidden mb-8">
+        <div class="h-64 relative">
+            <img id="bonsaiImg" src="1.jpg" alt="Bonsai" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-6 left-8">
+                <h2 id="speciesTitle" class="text-2xl font-bold text-white leading-tight">Juniperus Chinensis</h2>
+                <p id="bonsaiId" class="text-emerald-400 font-mono text-sm uppercase tracking-widest mt-1">ID: #BC24-001</p>
+            </div>
+        </div>
+        
+        <div class="p-8 space-y-8">
+            <!-- Stats -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-stone-50 p-4 rounded-2xl border border-stone-100">
+                    <p class="text-[10px] text-stone-400 font-bold uppercase tracking-widest mb-1">Size Category</p>
+                    <p id="sizeLabel" class="text-sm font-bold text-stone-800 italic">Shohin (18cm)</p>
+                </div>
+                <div class="bg-stone-50 p-4 rounded-2xl border border-stone-100">
+                    <p class="text-[10px] text-stone-400 font-bold uppercase tracking-widest mb-1">Status</p>
+                    <p class="text-sm font-bold text-emerald-600 flex items-center">
+                        <span class="h-1.5 w-1.5 bg-emerald-600 rounded-full mr-2"></span>
+                        Approved
+                    </p>
+                </div>
+            </div>
+
+            <!-- Owner Info -->
+            <div>
+                <p class="text-[10px] text-stone-400 font-bold uppercase tracking-widest mb-3">Owner / Artist</p>
+                <div class="flex items-center space-x-3">
+                    <img src="https://ui-avatars.com/api/?name=Ahmad+Fauzi&background=F5F5F4&color=78716c" class="w-10 h-10 rounded-full" alt="Owner">
+                    <div>
+                        <p id="ownerName" class="text-sm font-bold text-stone-900">Ahmad Fauzi</p>
+                        <p class="text-xs text-stone-500 italic">Verified Participant</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <p class="text-[10px] text-stone-400 font-bold uppercase tracking-widest mb-2">History & Style</p>
+                <p class="text-sm text-stone-600 leading-relaxed italic">
+                    This specimen has been trained for over 15 years. It follows the Moyogi (Informal Upright) style with a strong nebari development.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Action -->
+    <div class="w-full max-w-md text-center">
+        <p class="text-xs text-stone-400 mb-6 font-medium">This record is immutable and verified by the contest committee.</p>
+        <a href="index.html" class="inline-flex items-center text-emerald-700 font-bold hover:underline">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            Back to Portal
+        </a>
+    </div>
+
+    <script>
+        // Simple script to read parameters and simulate data loading
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const species = urlParams.get('species');
+        const owner = urlParams.get('owner');
+        const size = urlParams.get('size');
+
+        if (species) document.getElementById('speciesTitle').innerText = species;
+        if (owner) document.getElementById('ownerName').innerText = owner;
+        if (size) document.getElementById('sizeLabel').innerText = size;
+        if (id) document.getElementById('bonsaiId').innerText = 'ID: #' + id;
+
+        // Custom image handling based on species
+        const imgEl = document.getElementById('bonsaiImg');
+        if (species && (species.toLowerCase().includes('pinus') || species.toLowerCase().includes('acer') || species.toLowerCase().includes('juniperus'))) {
+            imgEl.src = "1.jpg";
+        } else if (species) {
+            imgEl.src = "1.jpg";
+        } else if (species) {
+            imgEl.src = `https://placehold.co/600x400/f5f5f4/064e3b?text=${encodeURIComponent(species)}`;
+        }
+    </script>
+</body>
+</html>
